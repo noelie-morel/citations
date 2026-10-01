@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simpsons</title>
     <link rel="preconnect" href="https://googleapis.com">
@@ -40,9 +40,9 @@
             flex-direction: column;
             align-items: center;
             position: relative;
+            z-index: 10;
         }
 
-        /* Style de la bulle de BD blanche */
         .bulle-bd {
             position: relative;
             background: #ffffff;
@@ -52,14 +52,13 @@
             text-align: center;
             box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.15);
             width: 85%;
-            margin-bottom: 35px; /* Espace pour laisser passer la pointe de la bulle */
+            margin-bottom: 35px;
         }
 
-        /* La pointe de la bulle de BD */
         .bulle-bd::after {
             content: '';
             position: absolute;
-            bottom: -24px; /* Positionne la pointe sous la bulle */
+            bottom: -24px;
             left: 50%;
             transform: translateX(-50%);
             border-width: 24px 18px 0;
@@ -70,7 +69,6 @@
             z-index: 2;
         }
 
-        /* La bordure noire de la pointe de la bulle */
         .bulle-bd::before {
             content: '';
             position: absolute;
@@ -86,7 +84,7 @@
         }
 
         .texte-citation {
-            font-family: "Bangers", system-ui; /* Police style comics */
+            font-family: "Bangers", system-ui;
             font-size: 2.8rem;
             color: #000000;
             margin: 0 0 5px 0;
@@ -100,29 +98,53 @@
             font-weight: 500;
         }
 
-        /* Zone d'affichage du GIF animé */
         .zone-gif {
             width: 220px;
             height: auto;
             display: block; 
         }
+
+.smiley-aleatoire {
+    position: absolute;
+    font-size: 2rem;
+    user-select: none;
+    z-index: 1; /* arrière-plan */
+}
+
+
     </style>
 </head>
 <body>
 
     <div class="cadre-principal">
 
-        <!-- Partie 1 : La bulle de BD avec le texte -->
         <div class="bulle-bd">
             <p class="texte-citation">“ Ay Caramba ! ”</p>
             <p class="auteur-citation">— Bart Simpson</p>
         </div>
 
-        <!-- Partie 2 : Le GIF animé en dessous -->
-        <!-- Remplace 'bart-animation.gif' par ton propre fichier GIF -->
         <img class="zone-gif" src="bart.gif" alt="Animation de Bart Simpson">
 
     </div>
+
+    <script>
+        const collectionSmileys = ['😂', '🔥', '🛹', '💥', '🤪', '⚡', '😎', '👿','☠️'];
+        const nombreDeSmileys = 45; 
+        
+        for (let i = 0; i < nombreDeSmileys; i++) {
+        const span = document.createElement('span');
+         span.classList.add('smiley-aleatoire');
+        const indexHasard = Math.floor(Math.random() * collectionSmileys.length);
+        span.innerText = collectionSmileys[indexHasard];
+        const positionX = Math.random() * 85 + 5; 
+        const positionY = Math.random() * 85 + 5; 
+        span.style.left = positionX + '%';
+        span.style.top = positionY + '%';
+        span.style.animationDelay = (Math.random() * 2) + 's';
+        document.body.appendChild(span);
+        }
+
+    </script>
 
 </body>
 </html>
