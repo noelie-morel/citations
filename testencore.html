@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The end.</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Fredoka:wght@300..700&family=Playfair+Display:ital,wght@1,400..900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --fond-rose: #ffdee6;
+            --texte-creme: hsl(55, 100%, 91%);
+            --rose-accent: #ff6fcf;
+        }
+
+        body {
+            background-color: var(--fond-rose);
+            font-family: "Fredoka", sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--texte-creme);
+            text-align: center;
+            overflow: hidden; 
+        }
+
+        .conteneur-page {
+            width: 90%;
+            max-width: 450px;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .dessin-ascii {
+            font-family: monospace;
+            white-space: pre;
+            font-size: 19px;
+            line-height: 1.2;
+            color: var(--rose-accent);
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .ligne-citation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+
+        .glyphe-coeur {
+            font-size: 1.8rem;
+            color: var(--texte-creme);
+            text-shadow: 0 2px 5px rgba(255, 143, 163, 0.4);
+            animation: battement 1.5s infinite alternate;
+            display: inline-block;
+        }
+
+        .texte-citation {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .auteur-citation {
+            font-family: "Playfair Display", serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--rose-accent);
+            align-self: flex-end;
+            margin: 0 20px 30px 0;
+        }
+
+        .cadre-coeur {
+            width: 180px;
+            height: 180px;
+            cursor: pointer;
+            background-size: cover;
+            background-position: center;
+            clip-path: path("M90 33.14C68.8 6.13 0 18.35 0 73.53c0 54.52 74.27 82.03 90 114.83 15.87-32.8 90-60.31 90-114.83 0-55.18-68.8-67.4-90-40.39z");
+            transition: transform 0.3s ease;
+        }
+
+        .cadre-coeur:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes battement {
+            from { transform: scale(1); }
+            to { transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="conteneur-page">
+
+        <div class="dessin-ascii">
+ (\ /)
+ ( . .)
+c(”)(”) ♡
+        </div>
+
+        <div class="ligne-citation">
+            <span class="glyphe-coeur">🩷</span>
+            <p class="texte-citation">“Mon plan de retraite? L'effondrement de la société.”</p>
+            <span class="glyphe-coeur">🩷</span>
+        </div>
+
+        <p class="auteur-citation">— quelqu'un</p>
+
+        <div id="imageCliquable" class="cadre-coeur" style="background-image: url('cigarette.jpeg');" onclick="basculerImage()"></div>
+
+    </div>
+
+    <script>
+        function basculerImage() {
+            const elementImage = document.getElementById('imageCliquable');
+            
+            if (elementImage.style.backgroundImage.includes("cigarette.jpeg")) {
+                elementImage.style.backgroundImage = "url('end.jpeg')";
+            } else {
+                elementImage.style.backgroundImage = "url('cigarette.jpeg')";
+            }
+        }
+    </script>
+
+</body>
+</html>
+
