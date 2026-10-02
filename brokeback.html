@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brokeback Mountain</title>
+    <!-- Importation de polices : une style serif western moderne et une élégante pour l'auteur -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cinzel:wght@600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Verrouille l'écran pour empêcher définitivement le défilement */
+            overflow: hidden; 
+            font-family: sans-serif;
+        }
+
+        /* Conteneur de la vidéo en arrière-plan */
+        .video-fond {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -100; /* Reste tout au fond derrière les éléments */
+            transform: translate(-50%, -50%);
+            object-fit: cover; /* L'image s'adapte sans se déformer */
+        }
+
+        /* Rectangle blanc transparent pour détacher le texte du fond */
+        .panneau-transparent {
+            background-color: rgba(255, 255, 255, 0.75); /* Blanc à 75% d'opacité */
+            width: 90%;
+            max-width: 500px;
+            padding: 40px 30px;
+            box-sizing: border-box;
+            border-radius: 4px; /* Coins très légèrement arrondis style affiche de film */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* Lignes horizontales de cœurs brisés */
+        .ligne-coeurs {
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            user-select: none;
+            color: #4a3321; /* Optionnel : teinte subtile */
+        }
+
+        .haut {
+            margin-bottom: 25px;
+        }
+
+        .bas {
+            margin-top: 25px;
+        }
+
+        /* Style de la citation */
+        .texte-citation {
+            font-family: 'Cinzel', serif; /* Style serif dramatique / western chic */
+            font-size: 1.9rem;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin: 0 0 20px 0;
+            font-weight: 600;
+        }
+
+        /* Style de l'auteur */
+        .auteur-citation {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #4a4a4a;
+            margin: 0;
+            text-align: right;
+            padding-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Vidéo en arrière-plan -->
+    <!-- Remplace 'background-cowboy.mp4' par ton propre fichier vidéo -->
+    <video class="video-fond" autoplay loop muted playsinline>
+        <source src="background-cowboy.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas les vidéos en arrière-plan.
+    </video>
+
+    <!-- Contenu au premier plan -->
+    <div class="panneau-transparent">
+        
+        <!-- Ligne de cœurs brisés en haut -->
+        <div class="ligne-coeurs haut">💔💔💔💔💔💔💔</div>
+
+        <!-- La citation -->
+        <p class="texte-citation">“I wish I knew how to quit you.”</p>
+        
+        <!-- L'auteur -->
+        <p class="auteur-citation">— Jack Twist</p>
+
+        <!-- L'ligne de cœurs brisés en bas -->
+        <div class="ligne-coeurs bas">💔💔💔💔💔💔💔</div>
+
+    </div>
+
+</body>
+</html>
