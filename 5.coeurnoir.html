@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoeurNoir</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      background: #000 url("clairs-obscurs.jpeg") center / cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 0;
+    }
+
+    figure {
+      position: relative;
+      z-index: 1;
+      max-width: 52rem;
+      text-align: center;
+    }
+
+    blockquote {
+      font-family: "Orbitron", "Segoe UI", sans-serif;
+      font-weight: 500;
+      font-size: clamp(1.2rem, 3vw, 2.1rem);
+      line-height: 1.6;
+      letter-spacing: 0.04em;
+      color: #eafcff;
+      /* Effet néon : cœur clair + halos colorés */
+      text-shadow:
+        0 0 4px #fff,
+        0 0 10px #fff,
+        0 0 20px #00e5ff,
+        0 0 40px #00e5ff,
+        0 0 80px #00b8ff;
+      animation: neon 4s ease-in-out infinite alternate;
+    }
+
+    /* Le premier ressort davantage */
+    blockquote .titre {
+      display: block;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+      font-size: 1.25em;
+    }
+
+    figcaption {
+      margin-top: 2.5rem;
+      font-family: "Orbitron", "Segoe UI", sans-serif;
+      font-size: clamp(0.9rem, 1.6vw, 1.1rem);
+      letter-spacing: 0.2em;
+      color: #fff;
+    }
+
+    /* Léger scintillement, discret */
+    @keyframes neon {
+      0%, 100% { opacity: 1; }
+      92%      { opacity: 1; }
+      94%      { opacity: 0.85; }
+      96%      { opacity: 1; }
+      98%      { opacity: 0.9; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      blockquote { animation: none; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="navbar.css">
+
+</head>
+<body>
+  <figure>
+    <blockquote>
+      <span class="titre">On est des clairs-obscurs.</span>
+      Des trous, pleins d’obscurité d’où sortent, parfois, de fortuites déchirures de lumière.
+    </blockquote>
+    <figcaption>Silvia Avallone</figcaption>
+  </figure>
+
+  <!-- OMG C MON NAVBAE -->
+<div id="navbar">
+	<a href="PAGE-PRECEDENTE.html">prev</a>
+	<a href="index.html">home</a>
+	<a href="PAGE-SUIVANTE.html">next</a>
+</div>
+<!-- FIN NAVBAR -->
+ 
+</body>
+</html>

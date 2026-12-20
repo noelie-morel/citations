@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ma grande-maa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --rouge-crayon: #ff1a1a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      background: #888 url("grande-maa.jpeg") center / cover no-repeat fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.25);
+      z-index: 0;
+    }
+
+    figure {
+      position: relative;
+      z-index: 1;
+      max-width: 46rem;
+      transform: rotate(-2deg);
+    }
+
+    blockquote {
+      font-family: "Reenie Beanie", "Segoe Print", "Bradley Hand", cursive;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      color: var(--rouge-crayon);
+      filter: url(#crayon);
+    }
+
+    figcaption {
+      margin-top: 1.8rem;
+      text-align: right;
+      font-family: "Reenie Beanie", "Segoe Print", "Bradley Hand", cursive;
+      font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+      color: var(--rouge-crayon);
+      filter: url(#crayon);
+    }
+  </style>
+
+  <link rel="stylesheet" href="navbar.css">
+
+</head>
+<body>
+
+  <!-- Filtre SVG : donne l'effet de crayon (grain du papier + trait irrégulier) -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+      <!-- Léger tremblement du contour -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="onde"/>
+      <feDisplacementMap in="SourceGraphic" in2="onde" scale="2.5" result="trait"/>
+      <!-- Grain : on retire de petits points de matière au trait -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" result="grain"/>
+      <feColorMatrix in="grain" type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 -2.2 1.7" result="masque"/>
+      <feComposite in="trait" in2="masque" operator="in"/>
+    </filter>
+  </svg>
+
+  <figure>
+    <blockquote>
+      je suis à cette période de ma vie où je passe mon temps à me rappeler de tout ce que j’avais oublié
+    </blockquote>
+    <figcaption>ma grande-maa</figcaption>
+  </figure>
+
+  <!-- OMG C MON NAVBAE -->
+<div id="navbar">
+	<a href="PAGE-PRECEDENTE.html">prev</a>
+	<a href="index.html">home</a>
+	<a href="PAGE-SUIVANTE.html">next</a>
+</div>
+<!-- FIN NAVBAR -->
+ 
+</body>
+</html>

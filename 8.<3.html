@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>💗💗💗</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --rose-fluo: #ff2ec4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      background: #222 url("amor.jpeg") center / cover no-repeat fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: 0;
+    }
+
+    figure {
+      position: relative;
+      z-index: 1;
+      max-width: 60rem;
+      text-align: center;
+    }
+
+    blockquote {
+      font-family: "Archivo Black", "Arial Black", Impact, sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: clamp(2rem, 8vw, 6.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.01em;
+      color: var(--rose-fluo);
+      /* Ombre nette + petit halo rose pour l'effet fluo */
+      text-shadow:
+        0 3px 0 rgba(0, 0, 0, 0.35),
+        0 0 18px rgba(255, 46, 196, 0.55);
+    }
+
+    figcaption {
+      margin-top: 2rem;
+      font-family: "Archivo Black", "Arial Black", Impact, sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: clamp(1rem, 2.6vw, 1.8rem);
+      letter-spacing: 0.18em;
+      color: var(--rose-fluo);
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+    }
+  </style>
+
+  <link rel="stylesheet" href="navbar.css">
+
+</head>
+<body>
+  <figure>
+    <blockquote>
+      I just wanna make a lot of money,<br>be my own housewife
+    </blockquote>
+    <figcaption>Tate McRae</figcaption>
+  </figure>
+
+  <!-- OMG C MON NAVBAE -->
+<div id="navbar">
+	<a href="PAGE-PRECEDENTE.html">prev</a>
+	<a href="index.html">home</a>
+	<a href="PAGE-SUIVANTE.html">next</a>
+</div>
+<!-- FIN NAVBAR -->
+ 
+</body>
+</html>

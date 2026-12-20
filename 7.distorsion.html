@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>distorsion</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bleu-coeur: #8fb8ff;   /* centre des lettres */
+      --bleu-neon:  #2f6bff;   /* halo proche */
+      --bleu-profond: #0a2fff; /* halo lointain */
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; background: #000; }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    figure {
+      /* police s'adapte sécran */
+      font-size: min(3.8vw, 4.5vh, 2.2rem);
+      width: 25em;
+      max-width: 96vw;
+    }
+
+    .bloc { margin-bottom: 0; }
+
+    .ligne {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Courier Prime", "Courier New", monospace;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--bleu-coeur);
+      text-shadow:
+        0 0 2px #cfe0ff,
+        0 0 7px var(--bleu-neon),
+        0 0 16px var(--bleu-neon),
+        0 0 32px var(--bleu-profond);
+      white-space: nowrap;
+    }
+
+    .mot {
+      display: inline-block;
+    }
+
+    .auteur {
+      justify-content: flex-end;
+      margin: 0.4em 0 0.6em;
+    }
+
+    /* Ondulation lente appliquée au bloc de texte */
+    #principal { filter: url(#vague); }
+
+    @media (prefers-reduced-motion: reduce) {
+      #principal { filter: none; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="navbar.css">
+
+</head>
+<body>
+
+  <!-- Filtre SVG : ondulation lente du texte déformé -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="vague" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.002 0.045" numOctaves="2" seed="4" result="bruit">
+        <animate attributeName="baseFrequency"
+                 values="0.002 0.045;0.004 0.06;0.002 0.045" dur="7s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <!-- On neutralise le canal bleu : aucun décalage vertical, seulement horizontal -->
+      <feColorMatrix in="bruit" type="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 0 0 0.5
+                0 0 0 1 0" result="bruitH"/>
+      <feDisplacementMap in="SourceGraphic" in2="bruitH" scale="22" xChannelSelector="R" yChannelSelector="B"/>
+    </filter>
+  </svg>
+
+  <figure>
+    <!-- vrai texte -->
+    <blockquote class="bloc" id="principal">
+      <div class="ligne"><span class="mot">Ce</span> <span class="mot">que</span> <span class="mot">nous</span> <span class="mot">appelons</span> <span class="mot">réalité</span></div>
+      <div class="ligne"><span class="mot">n’est</span> <span class="mot">qu’une</span> <span class="mot">cage</span> <span class="mot">dont</span> <span class="mot">les</span> <span class="mot">barreaux</span></div>
+      <div class="ligne"><span class="mot">sont</span> <span class="mot">invisibles</span> <span class="mot">parce</span> <span class="mot">qu’ils</span> <span class="mot">sont</span> <span class="mot">faits</span></div>
+      <div class="ligne"><span class="mot">de</span> <span class="mot">nos</span> <span class="mot">propres</span> <span class="mot">perceptions.</span></div>
+    </blockquote>
+    <p class="ligne auteur" id="auteur">Philip K. Dick</p>
+  </figure>
+
+  <!-- OMG C MON NAVBAE -->
+<div id="navbar">
+	<a href="PAGE-PRECEDENTE.html">prev</a>
+	<a href="index.html">home</a>
+	<a href="PAGE-SUIVANTE.html">next</a>
+</div>
+<!-- FIN NAVBAR -->
+ 
+</body>
+</html>

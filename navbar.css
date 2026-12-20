@@ -1,20 +1,68 @@
+/* Barre de navigation : barre des tâches Windows XP, fixée en bas de l'écran.
+   Le HTML ne change pas : prev / home / next, dans cet ordre. */
+
 #navbar{
-	border: 2px solid #F13571;
-	background: #fff9;
-	max-width: max-content;
 	position: fixed;
-	bottom: 1rem;
-	left: 1rem;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 10;
+	height: 2.3rem;
 	display: flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding-right: 0.4rem;
+	font-family: Tahoma, "Trebuchet MS", sans-serif;
+	font-size: 0.85rem;
+	background: linear-gradient(#3a7bf0 0%, #245edb 12%, #245edb 88%, #1941a5 100%);
+	border-top: 1px solid #5b95f5;
 }
 
+/* Boutons prev / next */
 #navbar a{
-	color: #F13571;
+	display: flex;
+	align-items: center;
+	height: 1.7rem;
+	padding: 0 0.9rem;
+	color: #fff;
 	text-decoration: none;
-	padding: 0.5rem;
+	border: 1px solid #1b4bb5;
+	border-radius: 3px;
+	background: linear-gradient(#4f93f5, #3a76e0);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
+
+#navbar a:first-child::before{ content: "◀\00a0"; }
+#navbar a:last-child::after{ content: "\00a0▶"; }
 
 #navbar a:hover{
-	background: #F13571;
-	color: #fff;
+	filter: brightness(1.15);
 }
+
+#navbar a:active{
+	background: linear-gradient(#2c62c4, #3a76e0);
+	box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+#navbar a:focus-visible{
+	outline: 2px dotted #fff;
+	outline-offset: -4px;
+}
+
+/* Le lien "home" devient le bouton Démarrer vert, placé tout à gauche */
+#navbar a[href="index.html"]{
+	order: -1;
+	height: 100%;
+	margin-right: 0.6rem;
+	padding: 0 1.5rem 0 1rem;
+	font-size: 1.05rem;
+	font-weight: bold;
+	font-style: italic;
+	text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+	border: none;
+	border-radius: 0 14px 14px 0;
+	background: linear-gradient(#5fc65f 0%, #3c9d3c 15%, #2f8a2f 85%, #1f6b1f 100%);
+	box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.4), 2px 0 3px rgba(0, 0, 0, 0.4);
+}
+
+#navbar a[href="index.html"]::before{ content: "⊞\00a0"; }
