@@ -1,17 +1,160 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=a, initial-scale=1.0">
-	<title>Document</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Citations</title>
+
+	<link rel="stylesheet" href="navbar.css">
 
 	<style>
-		body{
-			font-family: sans-serif;
-			background-color: rgb(232, 239, 255);
+		*{
+			box-sizing: border-box;
 		}
-		a{
-			color: indianred;
+
+		body{
+			margin: 0;
+			min-height: 100vh;
+			padding: 8vh 1rem 4.5rem;
+			font-family: Tahoma, "Trebuchet MS", sans-serif;
+			font-size: 0.95rem;
+			/* L'image doit être dans le même dossier que ce fichier */
+			background: #5a9a3a url("navbar.jpeg") center / cover no-repeat fixed;
+		}
+
+		/* Fenêtre façon Windows XP */
+		.fenetre{
+			width: min(34rem, 100%);
+			margin: 0 auto;
+			background: #ece9d8;
+			border: 3px solid #0054e3;
+			border-top: none;
+			border-radius: 8px 8px 0 0;
+			box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.45);
+		}
+
+		.titre{
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin: 0 -3px;
+			padding: 0.35rem 0.4rem 0.35rem 0.7rem;
+			color: #fff;
+			font-family: "Trebuchet MS", Tahoma, sans-serif;
+			font-weight: bold;
+			text-shadow: 1px 1px 1px #0a1f5c;
+			background: linear-gradient(#3d95ff 0%, #0058e6 8%, #0054e3 50%, #0a62ef 90%, #0049c9 100%);
+			border-radius: 8px 8px 0 0;
+		}
+
+		.boutons{
+			display: flex;
+			gap: 3px;
+		}
+
+		.boutons span{
+			width: 1.3rem;
+			height: 1.3rem;
+			display: grid;
+			place-items: center;
+			font-size: 0.75rem;
+			line-height: 1;
+			text-shadow: none;
+			border: 1px solid #fff;
+			border-radius: 3px;
+			background: linear-gradient(#5b9bff, #2b63d6);
+		}
+
+		.boutons .fermer{
+			background: linear-gradient(#e9876a, #c8401c);
+		}
+
+		/* Barre d'adresse */
+		.adresse{
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0.4rem 0.5rem 0;
+			color: #444;
+			font-size: 0.85rem;
+		}
+
+		.adresse div{
+			flex: 1;
+			padding: 0.15rem 0.4rem;
+			color: #000;
+			font-family: Consolas, "Courier New", monospace;
+			background: #fff;
+			border: 1px solid #7f9db9;
+		}
+
+		/* Liste des citations */
+		ol{
+			margin: 0.5rem;
+			padding: 0.3rem;
+			list-style: none;
+			counter-reset: citation;
+			background: #fff;
+			border: 1px solid #7f9db9;
+		}
+
+		li{
+			counter-increment: citation;
+		}
+
+		li::before{
+			content: counter(citation) ".";
+			display: inline-block;
+			width: 1.6rem;
+			color: #808080;
+			font-family: Consolas, "Courier New", monospace;
+			text-align: right;
+		}
+
+		ol a{
+			display: inline-flex;
+			align-items: center;
+			gap: 0.5rem;
+			width: calc(100% - 2rem);
+			padding: 0.35rem 0.5rem;
+			color: #000;
+			text-decoration: none;
+		}
+
+		ol a::before{
+			content: "📄";
+		}
+
+		ol a .fichier{
+			margin-left: auto;
+			color: #808080;
+			font-family: Consolas, "Courier New", monospace;
+			font-size: 0.8rem;
+		}
+
+		ol a:hover,
+		ol a:focus-visible{
+			color: #fff;
+			background: #316ac5;
+			outline: 1px dotted #fff;
+			outline-offset: -2px;
+		}
+
+		ol a:hover .fichier,
+		ol a:focus-visible .fichier{
+			color: #dbe6fb;
+		}
+
+		/* Barre d'état */
+		.etat{
+			padding: 0.25rem 0.6rem;
+			color: #444;
+			font-size: 0.75rem;
+			border-top: 1px solid #aca899;
+		}
+
+		@media (max-width: 30rem){
+			ol a .fichier{ display: none; }
 		}
 	</style>
 
@@ -19,31 +162,64 @@
 <body>
 	<!-- commane majuscule 7 -->
 	<!-- OMG C MON NAVBAE -->
-	<link rel="stylesheet" href="navbar.css">
 	<div id="navbar">
-		<a href="4.brokeback.html">prev</a>
+		<a href="8.%3C3.html">prev</a>
 		<a href="index.html">home</a>
 		<a href="1.theend.html">next</a>
 	</div>
 	<!-- FIN NAVBAR -->
 
-	<ol>
-		<li>
-			<a href="1.theend.html">The end.</a>
-		</li>
+	<main class="fenetre">
+		<div class="titre">
+			<span>citations.exe</span>
+			<span class="boutons" aria-hidden="true">
+				<span>–</span>
+				<span>□</span>
+				<span class="fermer">✕</span>
+			</span>
+		</div>
 
-		<li>
-			<a href="2.bart.html">Simpson</a>
-		</li>
+		<div class="adresse">
+			<span>Adresse</span>
+			<div>C:\citations\</div>
+		</div>
 
-		<li>
-			<a href="3.kitty.html">🎀HelloKitty🎀</a>
-		</li>
+		<ol>
+			<li>
+				<a href="1.theend.html">The end. <span class="fichier">1.theend.html</span></a>
+			</li>
 
-		<li>
-			<a href="4.brokeback.html">Brokeback Mountain</a>
-		</li>
-	</ol>
+			<li>
+				<a href="2.bart.html">Simpson <span class="fichier">2.bart.html</span></a>
+			</li>
+
+			<li>
+				<a href="3.kitty.html">🎀HelloKitty🎀 <span class="fichier">3.kitty.html</span></a>
+			</li>
+
+			<li>
+				<a href="4.brokeback.html">Brokeback Mountain <span class="fichier">4.brokeback.html</span></a>
+			</li>
+
+			<li>
+				<a href="5.coeurnoir.html">Cœur noir <span class="fichier">5.coeurnoir.html</span></a>
+			</li>
+
+			<li>
+				<a href="6.remember.html">Remember <span class="fichier">6.remember.html</span></a>
+			</li>
+
+			<li>
+				<a href="7.distorsion.html">Distorsion <span class="fichier">7.distorsion.html</span></a>
+			</li>
+
+			<li>
+				<a href="8.%3C3.html">&lt;3 <span class="fichier">8.&lt;3.html</span></a>
+			</li>
+		</ol>
+
+		<div class="etat">8 objet(s)</div>
+	</main>
 </body>
 
 </html>
